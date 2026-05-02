@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>相亲交友平台</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="login-page" class="page active">
+      <div class="auth-container">
+        <h1>❤️ 相亲交友平台</h1>
+        <div class="tab-switch">
+          <button class="tab-btn active" data-tab="login">登录</button>
+          <button class="tab-btn" data-tab="register">注册</button>
+        </div>
+        
+        <form id="login-form" class="form active">
+          <div class="form-group">
+            <label>用户名</label>
+            <input type="text" id="login-username" required>
+          </div>
+          <div class="form-group">
+            <label>密码</label>
+            <input type="password" id="login-password" required>
+          </div>
+          <div class="form-group">
+            <label>性别</label>
+            <select id="login-gender" required>
+              <option value="">请选择</option>
+              <option value="male">男</option>
+              <option value="female">女</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">登录</button>
+          <p class="error-message" id="login-error"></p>
+        </form>
+
+        <form id="register-form" class="form">
+          <div class="form-group">
+            <label>用户名 *</label>
+            <input type="text" id="reg-username" required>
+          </div>
+          <div class="form-group">
+            <label>密码 *</label>
+            <input type="password" id="reg-password" required>
+          </div>
+          <div class="form-group">
+            <label>确认密码 *</label>
+            <input type="password" id="reg-password2" required>
+          </div>
+          <div class="form-group">
+            <label>性别 *</label>
+            <select id="reg-gender" required>
+              <option value="">请选择</option>
+              <option value="male">男</option>
+              <option value="female">女</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>年龄</label>
+            <input type="number" id="reg-age" min="18" max="100">
+          </div>
+          <div class="form-group">
+            <label>职业</label>
+            <input type="text" id="reg-occupation">
+          </div>
+          <div class="form-group">
+            <label>兴趣爱好</label>
+            <textarea id="reg-hobbies" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label>个人简介</label>
+            <textarea id="reg-bio" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">注册</button>
+          <p class="error-message" id="reg-error"></p>
+          <p class="success-message" id="reg-success"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="main-page" class="page">
+      <header class="header">
+        <div class="header-content">
+          <h1 id="app-title">❤️ 相亲交友平台</h1>
+          <div class="header-right">
+            <button id="notification-btn" class="icon-btn">
+              🔔 <span id="notification-badge" class="badge hidden">0</span>
+            </button>
+            <span id="welcome-user"></span>
+            <button id="logout-btn" class="btn btn-secondary">退出</button>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nav-btn active" data-nav="discover">👥 发现</button>
+          <button class="nav-btn" data-nav="videos">🎬 视频</button>
+          <button class="nav-btn" data-nav="messages">💬 消息</button>
+          <button class="nav-btn" data-nav="profile">👤 我的</button>
+        </nav>
+      </header>
+
+      <main class="main-content">
+        <section id="discover-section" class="section active">
+          <h2>发现异性</h2>
+          <div id="discover-list" class="user-list"></div>
+          <div id="discover-empty" class="empty-state hidden">
+            暂无其他用户
+          </div>
+        </section>
+
+        <section id="videos-section" class="section">
+          <h2>视频广场</h2>
+          <div class="video-upload-area">
+            <h3>上传我的视频</h3>
+            <form id="video-upload-form">
+              <div class="form-group">
+                <label>视频标题</label>
+                <input type="text" id="video-title" placeholder="给视频起个名字">
+              </div>
+              <div class="form-group">
+                <label>选择视频</label>
+                <input type="file" id="video-file" accept="video/*" required>
+              </div>
+              <button type="submit" class="btn btn-primary">上传视频</button>
+              <p class="error-message" id="video-error"></p>
+              <p class="success-message" id="video-success"></p>
+            </form>
+          </div>
+          
+          <h3>异性视频</h3>
+          <div id="opposite-videos-list" class="video-list"></div>
+          <div id="opposite-videos-empty" class="empty-state hidden">
+            暂无异性视频
+          </div>
+
+          <h3>我的视频</h3>
+          <div id="my-videos-list" class="video-list"></div>
+          <div id="my-videos-empty" class="empty-state hidden">
+            你还没有上传视频
+          </div>
+        </section>
+
+        <section id="messages-section" class="section">
+          <div id="conversations-view">
+            <h2>消息列表</h2>
+            <div id="conversations-list" class="conversation-list"></div>
+            <div id="conversations-empty" class="empty-state hidden">
+              暂无消息，去发现页关注感兴趣的人吧
+            </div>
+          </div>
+          
+          <div id="chat-view" class="hidden">
+            <div class="chat-header">
+              <button id="back-to-conversations" class="btn btn-secondary">← 返回</button>
+              <span id="chat-username"></span>
+            </div>
+            <div id="chat-messages" class="chat-messages"></div>
+            <form id="chat-form" class="chat-form">
+              <input type="text" id="chat-input" placeholder="输入消息..." required>
+              <button type="submit" class="btn btn-primary">发送</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="profile-section" class="section">
+          <h2>我的资料</h2>
+          <div id="profile-display" class="profile-card">
+            <div class="profile-avatar">
+              <span id="avatar-icon">👤</span>
+            </div>
+            <div class="profile-info">
+              <p><strong>用户名：</strong><span id="p-username"></span></p>
+              <p><strong>性别：</strong><span id="p-gender"></span></p>
+              <p><strong>年龄：</strong><span id="p-age"></span>岁</p>
+              <p><strong>职业：</strong><span id="p-occupation"></span></p>
+              <p><strong>兴趣爱好：</strong><span id="p-hobbies"></span></p>
+              <p><strong>个人简介：</strong><span id="p-bio"></span></p>
+            </div>
+            <button id="edit-profile-btn" class="btn btn-primary">编辑资料</button>
+          </div>
+
+          <form id="profile-edit-form" class="profile-edit hidden">
+            <div class="form-group">
+              <label>年龄</label>
+              <input type="number" id="edit-age" min="18" max="100">
+            </div>
+            <div class="form-group">
+              <label>职业</label>
+              <input type="text" id="edit-occupation">
+            </div>
+            <div class="form-group">
+              <label>兴趣爱好</label>
+              <textarea id="edit-hobbies" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label>个人简介</label>
+              <textarea id="edit-bio" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label>头像URL（可选）</label>
+              <input type="url" id="edit-avatar" placeholder="输入图片链接">
+            </div>
+            <button type="submit" class="btn btn-primary">保存</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-secondary">取消</button>
+            <p class="error-message" id="profile-error"></p>
+            <p class="success-message" id="profile-success"></p>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <div id="notification-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>通知消息</h3>
+          <button id="close-notification-modal" class="close-btn">&times;</button>
+        </div>
+        <div id="notification-list" class="notification-list"></div>
+        <div id="notification-empty" class="empty-state hidden">暂无通知</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

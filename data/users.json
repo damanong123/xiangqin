@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1682f80d-896a-49f1-9c8b-a83fd5632dd3",
+    "username": "a",
+    "password": "$2a$10$IfnHhCsW25bq5l6uSZnhKO4p7SIYQlAP9H.7DKyrCfisBmfWEDjqu",
+    "gender": "female",
+    "age": 21,
+    "occupation": "a",
+    "hobbies": "a'a",
+    "bio": "a",
+    "avatar": "",
+    "createdAt": "2026-05-02T06:26:04.489Z"
+  },
+  {
+    "id": "fd8d01e4-9f13-468b-8dea-72eac142e7b4",
+    "username": "b",
+    "password": "$2a$10$kaDQeBSaNwEqxrlePUuga.ws3Xdc2X7sAohF8eyBzNLTHa21AiiOa",
+    "gender": "male",
+    "age": 20,
+    "occupation": "a",
+    "hobbies": "a",
+    "bio": "a",
+    "avatar": "",
+    "createdAt": "2026-05-02T06:33:44.289Z"
+  }
+]
