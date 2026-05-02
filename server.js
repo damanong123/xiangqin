@@ -56,10 +56,11 @@ app.post('/api/register', async (req, res) => {
     }
 
     const users = readData('users.json');
-    const existingUser = users.find(u => u.username === username);
+    const existingUser = users.find(u => u.username === username && u.gender === gender);
     
     if (existingUser) {
-      return res.status(400).json({ success: false, message: '用户名已存在' });
+      const genderText = gender === 'male' ? '男' : '女';
+      return res.status(400).json({ success: false, message: `用户名 "${username}" (${genderText}) 已存在` });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
@@ -89,22 +90,24 @@ app.post('/api/register', async (req, res) => {
 
 app.post('/api/login', async (req, res) => {
   try {
-    const { username, password } = req.body;
+    const { username, password, gender } = req.body;
     
-    if (!username || !password) {
-      return res.status(400).json({ success: false, message: '请填写用户名和密码' });
+    if (!username || !password || !gender) {
+      return res.status(400).json({ success: false, message: '请填写用户名、密码和选择性别' });
     }
 
     const users = readData('users.json');
-    const user = users.find(u => u.username === username);
+    const user = users.find(u => u.username === username && u.gender === gender);
     
     if (!user) {
-      return res.status(400).json({ success: false, message: '用户名或密码错误' });
+      const genderText = gender === 'male' ? '男' : '女';
+      return res.status(400).json({ success: false, message: `用户名 "${username}" (${genderText}) 不存在或密码错误` });
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-      return res.status(400).json({ success: false, message: '用户名或密码错误' });
+      const genderText = gender === 'male' ? '男' : '女';
+      return res.status(400).json({ success: false, message: `用户名 "${username}" (${genderText}) 不存在或密码错误` });
     }
 
     req.session.userId = user.id;

@@ -113,16 +113,17 @@ function handleLogin(e) {
   e.preventDefault();
   const username = document.getElementById('login-username').value.trim();
   const password = document.getElementById('login-password').value;
+  const gender = document.getElementById('login-gender').value;
 
-  if (!username || !password) {
-    document.getElementById('login-error').textContent = '请填写用户名和密码';
+  if (!username || !password || !gender) {
+    document.getElementById('login-error').textContent = '请填写用户名、密码并选择性别';
     return;
   }
 
   fetch('/api/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, password })
+    body: JSON.stringify({ username, password, gender })
   })
     .then(res => res.json())
     .then(data => {
@@ -263,6 +264,12 @@ function toggleFollow(userId, isFollowed, btn) {
 function startChat(userId, username) {
   currentChatUserId = userId;
   document.getElementById('chat-username').textContent = username;
+  
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelector('.nav-btn[data-nav="messages"]').classList.add('active');
+  document.getElementById('messages-section').classList.add('active');
+  
   showChatView();
   loadMessages(userId);
 }
