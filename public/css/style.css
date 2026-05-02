@@ -17,6 +17,8 @@
   --success-color: #52c41a;
   --error-color: #ff4d4f;
   --warning-color: #faad14;
+  --gradient-start: #4a90e2;
+  --gradient-end: #357abd;
 }
 
 .theme-male {
@@ -79,18 +81,22 @@ body {
 
 .tab-btn {
   flex: 1;
-  padding: 12px;
+  padding: 15px;
   border: none;
   background: transparent;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 18px;
+  font-weight: 600;
   transition: all 0.3s;
   color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .tab-btn.active {
   background: var(--primary-color);
   color: white;
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
 }
 
 .form {
@@ -148,11 +154,24 @@ body {
   background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
   color: white;
   width: 100%;
+  padding: 16px 24px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
 .btn-primary:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
+  opacity: 0.95;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3);
 }
 
 .btn-secondary {

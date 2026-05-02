@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "id": "9f2c2315-58f7-4f70-bcdb-56e7f26e38d2",
+    "userId": "1682f80d-896a-49f1-9c8b-a83fd5632dd3",
+    "fromUserId": "fd8d01e4-9f13-468b-8dea-72eac142e7b4",
+    "fromUsername": "b",
+    "type": "follow",
+    "read": false,
+    "createdAt": "2026-05-02T06:33:57.989Z"
+  }
+]
